@@ -1,0 +1,9 @@
+**
+!main.py
+!backend/
+backend/**
+!backend/*.py
+backend/live_check.py
+backend/local_setup.py
+!backend/prompts/
+!backend/prompts/*.txt

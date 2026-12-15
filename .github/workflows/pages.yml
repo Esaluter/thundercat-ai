@@ -1,0 +1,56 @@
+name: Verify and publish ThunderCat
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: npm ci
+      - run: npm run typecheck && npm test && npm run test:gateway && npm run test:backend
+      - name: Check container startup and storage
+        run: |
+          docker build -t thundercat .
+          docker run -d --name cat -p 127.0.0.1:8090:8090 -e PORT=8090 -v catdata:/app/data thundercat
+          curl -fsS --retry 6 --retry-connrefused http://127.0.0.1:8090/api/health
+          docker stop cat
+          docker run --rm -v catdata:/app/data thundercat python -c "from pathlib import Path; assert Path('/app/data/thundercat/budget.json').exists()"
+      - name: Build and check
+        env:
+          VITE_API_ORIGIN: ${{ vars.VITE_API_ORIGIN }}
+          RELEASE: ${{ vars.PAGES_ENABLED }}
+        run: |
+          if [ "$RELEASE" = true ]; then test -n "$VITE_API_ORIGIN"; fi
+          npm run build
+          python scripts/check-release.py dist
+      - uses: actions/upload-pages-artifact@v4
+        if: vars.PAGES_ENABLED == 'true'
+        with:
+          path: dist
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

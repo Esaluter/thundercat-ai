@@ -1,0 +1,31 @@
+{
+  "dependencies": {
+    "phaser": "^3.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.65.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  },
+  "name": "thunder-cat",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "preview": "vite preview",
+    "smoke": "node scripts/browser-smoke.mjs",
+    "soak": "node scripts/browser-soak.mjs",
+    "test:backend": "python -m unittest discover -s backend/tests -v",
+    "test:gateway": "node --test scripts/gateway-test.mjs",
+    "smoke:brain": "node scripts/brain-smoke.mjs"
+  }
+}
