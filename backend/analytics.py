@@ -17,7 +17,7 @@ EVENTS = {"session_start", "session_duration", "interaction", "reaction", "state
           "ai_fallback", "ai_recovered", "ai_requested"}
 SOURCES = {"scripted", "gigachat", "fallback", "debug", "mock"}
 CODE = frozenset("abcdefghijklmnopqrstuvwxyz0123456789_-")
-APP_VERSION = "1.0.0-rc.1"
+APP_VERSION = "1.0.0"
 
 
 def public_fields(data):

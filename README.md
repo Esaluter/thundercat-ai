@@ -1,6 +1,6 @@
 # Громокошка AI · ThunderCat AI
 
-**RACCOONCORP Research & Development · v1.0 RC1**
+**RACCOONCORP Research & Development · v1.0.0**
 
 [English](#english) · [BotHost](DEPLOYMENT_BOTHOST.md) · [GitHub Pages](DEPLOYMENT_GITHUB_PAGES.md) · [Release notes](RELEASE_NOTES.md)
 
@@ -16,7 +16,7 @@
 
 **Локально.** Нужны Node.js 22.12+ и Python 3.11+. В Windows откройте `start.cmd --frontend-only` для автономной сцены либо задайте в PowerShell `$env:THUNDERCAT_MOCK='1'` и запустите `.\start.cmd` для имитации ИИ без внешних запросов приложения. В чистом проекте без ключей обычный `start.cmd` запускает локальные серверы с резервным поведением. Другие ОС — `npm ci`, затем `THUNDERCAT_MOCK=1 python -m backend.launch`. Подробнее в [инструкции](backend/README.md).
 
-**Ограничения.** Один сервер и общая квота. При нагрузке часть сеансов работает локально. Очередь конечна, закрытие вкладки может прервать доставку последних событий. Публичное размещение ещё не подтверждено.
+**Ограничения.** Один сервер и общая квота. При нагрузке часть сеансов работает локально. Очередь конечна, закрытие вкладки может прервать доставку последних событий. [Открыть Громокошку](https://esaluter.github.io/thundercat-ai/)
 
 ![Storm on the veranda](screenshots/storm.png)
 
@@ -30,7 +30,7 @@ ThunderCat lives on a mountain veranda. Watch her chase a butterfly, take a nap 
 
 **Run locally.** Use Node.js 22.12+ and Python 3.11+. Run `npm ci`, then `npm run dev` for standalone mode. For simulated AI use `THUNDERCAT_MOCK=1 python -m backend.launch` on Unix or set `$env:THUNDERCAT_MOCK='1'` and run `.\start.cmd` in PowerShell. No external AI credentials are needed. Python uses only its standard library.
 
-**Limits.** One backend instance shares its quota across visitors. Local behavior can take over under load. Queue capacity and tab closure can limit delivery. Public deployment is pending.
+**Limits.** One backend instance shares its quota across visitors. Local behavior can take over under load. Queue capacity and tab closure can limit delivery. [Play ThunderCat](https://esaluter.github.io/thundercat-ai/)
 
 ## Checks
 
