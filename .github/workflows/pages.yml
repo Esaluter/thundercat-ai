@@ -26,7 +26,8 @@ jobs:
         run: |
           docker build -t thundercat .
           docker run -d --name cat -p 127.0.0.1:8090:8090 -e PORT=8090 -v catdata:/app/data thundercat
-          curl -fsS --retry 6 --retry-connrefused http://127.0.0.1:8090/api/health
+          trap 'docker logs cat' ERR
+          curl -fsS --retry 8 --retry-all-errors --retry-delay 1 --max-time 3 http://127.0.0.1:8090/api/health | grep -q thundercat
           docker stop cat
           docker run --rm -v catdata:/app/data thundercat python -c "from pathlib import Path; assert Path('/app/data/thundercat/budget.json').exists()"
       - name: Build and check
